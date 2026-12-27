@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Reel Studio — Buildplanohub Reels",
+  title: "Ohub Reels — Buildplanohub Reels",
   description: "AI-powered vertical reel studio for Buildohub and Planohub.",
 };
 

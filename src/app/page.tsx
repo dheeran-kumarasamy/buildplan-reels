@@ -553,7 +553,7 @@ export default function Home() {
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
         <div>
           <h1 className="text-4xl font-extrabold text-white tracking-tight">
-            Reel <span className="gradient-text">Studio</span>
+            Ohub <span className="gradient-text">Reels</span>
           </h1>
           <p className="text-gray-400 text-sm mt-1">
             Product → Avatar → Topic & Duration → Script → Voice → B-Roll → Final Video
