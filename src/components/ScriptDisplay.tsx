@@ -153,29 +153,29 @@ export default function ScriptDisplay({
   };
 
   return (
-    <div className="w-full mx-auto space-y-5 duration-500">
+    <div className="w-full mx-auto space-y-4 duration-500">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold gradient-text">Script Editor</h2>
-          <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-gray-400">
+          <h3 className="text-lg font-bold text-[#1e293b]">Script Editor</h3>
+          <div className="flex flex-wrap items-center gap-3 mt-1.5 text-sm text-[#64748b]">
             <span>
-              <strong>Language:</strong> {languageOption.label}
+              <strong className="text-[#1e293b]">Language:</strong> {languageOption.label}
             </span>
             <span>
-              <strong>Target:</strong> {targetDuration}s ({wordRange.min}–{wordRange.max} words)
+              <strong className="text-[#1e293b]">Target:</strong> {targetDuration}s ({wordRange.min}–{wordRange.max} words)
             </span>
             <span
               className={`px-2 py-0.5 rounded-md border text-xs font-semibold ${
                 isInWordRange
-                  ? 'bg-green-900/30 text-green-300 border-green-700/50'
-                  : 'bg-amber-900/30 text-amber-300 border-amber-700/50'
+                  ? 'bg-[#f2f4ec] text-[#556b2f] border-[#a8ae8a]'
+                  : 'bg-[#fff7ed] text-[#ea580c] border-[#fed7aa]'
               }`}
             >
               {liveWordCount} words · ~{liveEstimatedSeconds}s est.
             </span>
             {script.template && (
               <span>
-                <strong>Template:</strong> {script.template}
+                <strong className="text-[#1e293b]">Template:</strong> {script.template}
               </span>
             )}
           </div>
@@ -184,66 +184,67 @@ export default function ScriptDisplay({
           <button
             onClick={handleUndo}
             disabled={historyIndex === 0}
-            className="flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700 rounded-lg transition-all text-sm font-semibold disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-[#f1f5f9] text-[#1e293b] border border-[#cbd5e1] rounded-lg transition-all text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             title="Undo"
           >
-            <Undo2 size={16} /> Undo
+            <Undo2 size={15} /> Undo
           </button>
           <button
             onClick={handleRedo}
             disabled={historyIndex >= history.length - 1}
-            className="flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700 rounded-lg transition-all text-sm font-semibold disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-[#f1f5f9] text-[#1e293b] border border-[#cbd5e1] rounded-lg transition-all text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+            title="Redo"
           >
-            <Redo2 size={16} /> Redo
+            <Redo2 size={15} /> Redo
           </button>
           <button
             onClick={() => setShowDiff(!showDiff)}
-            className={`flex items-center gap-2 px-3 py-2 border rounded-lg transition-all text-sm font-semibold ${
+            className={`flex items-center gap-1.5 px-3 py-2 border rounded-lg transition-all text-sm font-semibold ${
               showDiff
-                ? 'bg-primary/20 text-primary border-primary/50'
-                : 'bg-gray-800 hover:bg-gray-700 text-gray-300 border-gray-700'
+                ? 'bg-[#fff7ed] text-[#ea580c] border-[#f97316]'
+                : 'bg-white hover:bg-[#f1f5f9] text-[#1e293b] border-[#cbd5e1]'
             }`}
             title="Toggle Visual Changes"
           >
-            {showDiff ? <EyeOff size={16} /> : <Eye size={16} />}
+            {showDiff ? <EyeOff size={15} /> : <Eye size={15} />}
             {showDiff ? 'Hide Changes' : 'Show Changes'}
           </button>
           <button
             onClick={copyToClipboard}
-            className="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-lg transition-all font-semibold text-sm"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#f2f4ec] hover:bg-[#e7ecd9] text-[#556b2f] border border-[#a8ae8a] rounded-lg transition-all font-semibold text-sm"
           >
-            <Copy size={16} /> Copy
+            <Copy size={15} /> Copy
           </button>
         </div>
       </div>
 
       {feedback && (
-        <div className="text-xs px-3 py-2 rounded-lg bg-indigo-950/60 border border-indigo-500/30 text-indigo-200">
+        <div className="text-xs px-3 py-2 rounded-lg bg-[#f2f4ec] border border-[#a8ae8a] text-[#3d4d21] font-medium">
           {feedback}
         </div>
       )}
 
-      <div className="glass-card p-2 relative overflow-hidden flex flex-col h-[500px]">
+      <div className="bg-[#f8fafc] border border-[#e5e7eb] rounded-xl relative overflow-hidden flex flex-col h-[460px]">
         {isRevising && (
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center">
-            <Loader2 className="animate-spin text-primary w-12 h-12 mb-4" />
-            <p className="text-white font-bold text-lg">Revising your script...</p>
+          <div className="absolute inset-0 bg-white/80 backdrop-blur-sm z-10 flex flex-col items-center justify-center">
+            <Loader2 className="animate-spin text-[#f97316] w-10 h-10 mb-3" />
+            <p className="text-[#1e293b] font-bold text-base">Revising your script...</p>
           </div>
         )}
 
         {showDiff ? (
-          <div className="flex-1 w-full p-6 bg-transparent text-gray-200 overflow-y-auto font-mono text-base leading-relaxed whitespace-pre-wrap">
+          <div className="flex-1 w-full p-6 bg-white text-[#1e293b] overflow-y-auto font-mono text-sm sm:text-base leading-relaxed whitespace-pre-wrap">
             {diffResult.map((part, index) => {
               if (part.added) {
                 return (
-                  <span key={index} className="bg-green-500/20 text-green-300 px-1 rounded">
+                  <span key={index} className="bg-green-100 text-green-900 px-1 rounded">
                     {part.value}
                   </span>
                 );
               }
               if (part.removed) {
                 return (
-                  <span key={index} className="bg-red-500/20 text-red-400 line-through px-1 rounded">
+                  <span key={index} className="bg-red-100 text-red-800 line-through px-1 rounded">
                     {part.value}
                   </span>
                 );
@@ -256,13 +257,13 @@ export default function ScriptDisplay({
             value={editValue}
             onChange={handleTextChange}
             onBlur={handleTextBlur}
-            className="flex-1 w-full p-6 bg-transparent text-gray-200 focus:outline-none resize-none font-mono text-base leading-relaxed"
+            className="flex-1 w-full p-6 bg-white text-[#1e293b] placeholder-[#94a3b8] focus:outline-none resize-none font-mono text-sm sm:text-base leading-relaxed"
             placeholder="Your script will appear here..."
           />
         )}
 
         {/* Integrated AI Toolbar */}
-        <div className="p-4 bg-indigo-950/40 border-t border-indigo-500/20 rounded-b-xl flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <div className="p-4 bg-[#f2f4ec] border-t border-[#d8dec7] flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
           <div className="flex-1 relative">
             <input
               type="text"
@@ -270,12 +271,12 @@ export default function ScriptDisplay({
               onChange={(e) => setRevisionPrompt(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleManualRevise()}
               placeholder={`Ask AI to revise (keeps ~${targetDuration}s / ${wordRange.min}–${wordRange.max} words)`}
-              className="w-full bg-black/50 border border-gray-700 text-sm rounded-lg pl-4 pr-10 py-3 text-white outline-none focus:ring-1 focus:ring-primary"
+              className="w-full bg-white border border-[#cbd5e1] text-sm rounded-lg pl-4 pr-10 py-3 text-[#1e293b] placeholder-[#94a3b8] outline-none focus:border-[#f97316] focus:ring-2 focus:ring-[#f97316]/20"
             />
             <button
               onClick={handleManualRevise}
               disabled={!revisionPrompt.trim() || isRevising}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary disabled:opacity-50 transition-colors"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#f97316] disabled:opacity-40 transition-colors"
               aria-label="Submit revision"
             >
               <Edit3 size={18} />
@@ -284,7 +285,7 @@ export default function ScriptDisplay({
           <button
             onClick={handleAutoEnhance}
             disabled={isRevising}
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-indigo-600 hover:from-primary-hover hover:to-indigo-500 text-white font-bold rounded-lg transition-all shadow-[0_0_15px_rgba(99,102,241,0.3)] disabled:opacity-50"
+            className="flex items-center justify-center gap-2 px-6 py-3 bg-[#556b2f] hover:bg-[#465a26] text-white font-bold rounded-lg transition-all shadow-sm disabled:opacity-50"
           >
             <Sparkles size={16} /> Auto Enhance
           </button>
