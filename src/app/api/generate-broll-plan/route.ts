@@ -65,13 +65,13 @@ export async function POST(req: Request) {
     };
 
     // Read the Creative Director prompt
-    const promptPath = path.join(process.cwd(), 'public', 'dr_kiran_creative_director_promptv2.md');
+    const promptPath = path.join(process.cwd(), 'public', 'ohub_creative_director_prompt.md');
     let systemInstruction = '';
     try {
       systemInstruction = fs.readFileSync(promptPath, 'utf-8');
     } catch {
-      console.warn("Could not find dr_kiran_creative_director_promptv2.md in public folder. Using default prompt.");
-      systemInstruction = "You are the Creative Director. Output the edit_timeline JSON.";
+      console.warn("Could not find ohub_creative_director_prompt.md in public folder. Using default prompt.");
+      systemInstruction = "You are the Creative Director for Buildohub and Planohub. Output the edit_timeline JSON.";
     }
 
     // Override any hardcoded 46s CTA cutoff with dynamic duration bounds.
@@ -96,8 +96,8 @@ Use this format exactly:
     "duration_seconds": 5,
     "media_type": "video",
     "scene": "plain English — what the shot shows",
-    "veo_prompt": "full Indian B-roll prompt goes here",
-    "negative_prompt": "cartoon, CGI, 3D render, illustration, Western-looking baby, pale skin, blonde hair, blue eyes, studio lighting, ring light, bright white walls, IKEA-style furniture, stock photo aesthetic, watermark, text in frame, logo, distorted hands, extra fingers, hospital white room, smiling when context is serious",
+    "veo_prompt": "full Buildohub/Planohub Indian B-roll prompt goes here",
+    "negative_prompt": "cartoon, CGI, 3D render, illustration, studio lighting, ring light, generic Western stock office aesthetic, blurry blueprints, gibberish text, watermark, text in frame, logo, distorted hands, extra fingers, collapsed unsafe structure, smiling when context is serious",
     "caption_text": "${languageOption.captionInstruction}"
   }
 ]`;

@@ -105,7 +105,7 @@ const EXCEL_TEMPLATES = [
   "Myth vs Fact",
   "The 3 Mistakes",
   "Behind the Scenes",
-  "Patient Transformation",
+  "Case Study / Transformation",
   "Quick Hack / DIY",
   "Warning / Red Flag",
   "Q&A Session",
@@ -127,8 +127,8 @@ const TEMPLATE_PREVIEWS: Record<string, { desc: string; videoUrl: string }> = {
     desc: "Vlog style showing real-world perspective.",
     videoUrl: "/bts.mp4",
   },
-  "Patient Transformation": {
-    desc: "Story-led transformation with emotional hook.",
+  "Case Study / Transformation": {
+    desc: "Story-led transformation with high-stakes hook.",
     videoUrl: "/patient transformation.mp4",
   },
   "Quick Hack / DIY": {
@@ -137,11 +137,11 @@ const TEMPLATE_PREVIEWS: Record<string, { desc: string; videoUrl: string }> = {
   },
   "Warning / Red Flag": {
     desc: "Serious, cautionary tone teaching a critical lesson.",
-    videoUrl: "/warning kiran.mp4",
+    videoUrl: "/warning-preview.mp4",
   },
   "Q&A Session": {
     desc: "Friendly, direct answer to a common question.",
-    videoUrl: "/kiran q&a.mp4",
+    videoUrl: "/qa-preview.mp4",
   },
 };
 

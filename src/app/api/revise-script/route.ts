@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 
     const geminiPrompt = `
 You are an expert short-form video scriptwriter${productOption ? ` for ${productOption.name}` : ''}.
-${productOption ? `PRODUCT CONTEXT (CRITICAL): Write strictly for ${productOption.name} — do NOT add medical, baby, pediatric, or Dr. Kiran references.\n${productOption.promptContext}\n` : ''}
+${productOption ? `PRODUCT CONTEXT (CRITICAL): Write strictly for ${productOption.name} — do NOT add unrelated or off-domain references.\n${productOption.promptContext}\n` : ''}
 LANGUAGE (STRICT — MANDATORY): ${languageOption.label}. ${languageOption.scriptInstruction}
 Here is the current working script:
 """

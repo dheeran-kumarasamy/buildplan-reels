@@ -177,7 +177,7 @@ export async function POST(req: Request) {
     // Upload to Cloudinary
     const audioUrl = await new Promise<string>((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
-        { resource_type: 'video', folder: 'dr_kiran_audio' },
+        { resource_type: 'video', folder: 'ohub_reels_audio' },
         (error, result) => {
           if (error) return reject(error);
           if (result) return resolve(result.secure_url);

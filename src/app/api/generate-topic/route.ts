@@ -68,34 +68,34 @@ Output Format:
       : `${RESEARCH_DOC}
 
 === TASK ===
-Based on the research document above and the current date/season in India (${currentMonth}), generate 3 highly viral reel topics for Dr. Kiran.
+Based on the research document above and the current date/season in India (${currentMonth}), generate 3 highly viral reel topics for Buildohub and Planohub.
 ${selectedDuration && wordRange ? `SELECTED VIDEO DURATION:\nThe user targets a ${selectedDuration}-second video (~${wordRange.min}-${wordRange.max} spoken words). Tailor topic scope and complexity so it fits comfortably inside ${selectedDuration} seconds.` : ''}
-${query ? `The user is interested in the broad topic: "${query}". Generate 3 specific, highly viral angles/hooks specifically related to this topic.` : `Pick topics from Tier 1 or Tier 2 that are most relevant to the current season (e.g., summer heat, monsoon prep, seasonal illnesses) or universally highly viral (e.g., safety warnings).`}
+${query ? `The user is interested in the broad topic: "${query}". Generate 3 specific, high-retention angles/hooks connecting "${query}" strictly to construction procurement, supply chain (Buildohub), or project planning workflows (Planohub).` : `Pick topics most relevant to the current Indian construction season (e.g., monsoon material storage, peak-season steel/cement pricing, schedule bottlenecks, procurement delays) or evergreen cost/workflow traps.`}
 
 CRITICAL STEP: For EACH topic, you MUST run this 4-step analysis to determine the exact template mapping.
 
 STEP 1 — Topic Analysis
 Before recommending a template, analyze the topic on these 4 dimensions:
-1. DANGER LEVEL: High (risk to baby's life/health) or Low (everyday/reassurance).
+1. STAKES LEVEL: High (major cost overrun, safety, or schedule delay) or Low (everyday efficiency/quick tip).
 2. TOPIC TYPE: Myth, Story, Signs, Action, Tip, or Question.
-3. EMOTIONAL TONE: Urgent, Curious, Reassuring, or Inspiring.
-4. CTA TYPE: Share, Save, or None.
+3. EMOTIONAL TONE: Urgent, Curious, Reassuring, or Insightful.
+4. CTA TYPE: Share, Save, or Follow.
 
 STEP 2 — Template Decision Tree
 Use this exact logic to recommend the Primary template:
-- IF danger level HIGH AND topic type ACTION/SIGNS -> Warning / Red Flag
+- IF stakes HIGH AND topic type ACTION/SIGNS -> Warning / Red Flag
 - IF common wrong belief AND topic type MYTH -> Myth vs Fact
-- IF 3 wrong parent actions AND topic type ACTION -> The 3 Mistakes
-- IF real patient case AND danger HIGH AND topic type STORY -> Patient Transformation
-- IF simple one-step fix AND danger LOW AND topic type TIP -> Quick Hack / DIY
-- IF direct parent question AND starts with Doctor/Kya/Kab/Kitna/Kyun -> Q&A Session
-- IF doctor's experience/insight AND danger LOW -> Behind the Scenes
+- IF 3 wrong buyer/planner actions AND topic type ACTION -> The 3 Mistakes
+- IF real project turnaround AND stakes HIGH AND topic type STORY -> Case Study / Transformation
+- IF simple step-by-step fix AND stakes LOW AND topic type TIP -> Quick Hack / DIY
+- IF direct builder/manager question -> Q&A Session
+- IF site/operations experience or insight AND stakes LOW -> Behind the Scenes
 
 STEP 3 — Mixed Template Check
 Check if a secondary template improves it:
 - IF primary Warning AND busts a myth -> Add Myth vs Fact
-- IF primary Q&A AND involves danger signs -> Add Warning
-- IF primary Patient Transformation AND has warning signs -> Add Warning
+- IF primary Q&A AND involves costly red flags -> Add Warning
+- IF primary Case Study / Transformation AND has warning signs -> Add Warning
 - IF primary Myth vs Fact AND has a quick fix -> Add Quick Hack
 - IF primary The 3 Mistakes AND each has a quick fix -> Add Quick Hack
 OTHERWISE -> Single template only (secondary is null).
@@ -115,16 +115,16 @@ Requirements:
 Output Format:
 [
   {
-    "topic": "Baby walker dangers: why it delays walking",
+    "topic": "3 cement ordering mistakes that quietly delay slab casting",
     "reasoning": {
-      "perfectForYou": ["..."],
+      "perfectForYou": ["...", "..."],
       "audienceWantsThis": "..."
     },
-    "primaryTemplate": "Warning / Red Flag",
+    "primaryTemplate": "The 3 Mistakes",
     "secondaryTemplate": null,
-    "templateReasoning": "This topic involves parent action with HIGH danger, so it triggers the Warning primary template.",
+    "templateReasoning": "Calls out costly buyer errors directly with actionable site fixes.",
     "hookType": "Type B",
-    "closeType": "ALWAYS Share CTA",
+    "closeType": "Share CTA",
     "suggestedDuration": "60"
   }
 ]`;

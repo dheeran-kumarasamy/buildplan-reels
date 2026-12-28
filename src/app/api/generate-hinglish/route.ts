@@ -51,7 +51,7 @@ export async function POST(req: Request) {
 Language: ${languageOption.label} (${languageOption.description})
 ${languageOption.scriptInstruction}
 
-${productOption ? `=== SELECTED PRODUCT (CRITICAL) ===\n${productOption.promptContext}\nIgnore any pediatric, medical, baby, or Dr. Kiran references. Write strictly for ${productOption.name}.\n` : ''}
+${productOption ? `=== SELECTED PRODUCT (CRITICAL) ===\n${productOption.promptContext}\nStay strictly on-domain for ${productOption.name} and ignore any unrelated references.\n` : ''}
 
 === TASK ===
 Adapt the following English script into ${languageOption.label} for a short-form video voiceover.

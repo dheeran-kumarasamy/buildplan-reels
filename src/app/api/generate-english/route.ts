@@ -61,7 +61,7 @@ Return ONLY a strictly valid JSON object matching this exact structure (do NOT w
       : `${RESEARCH_DOC}
     
 === TASK ===
-You are an expert scriptwriter for medical professional short-form videos.
+You are an expert scriptwriter for Buildohub and Planohub short-form videos.
 Topic: "${topic}"
 
 Your task is to generate a highly engaging, structural reel script in English based on the Research Document.
