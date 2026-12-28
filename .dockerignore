@@ -17,11 +17,8 @@ scratch/
 
 # Unused root assets, docs & test scripts
 generated_video_1.mp4
-Dr_Kiran_IG_Strategy.xlsx
-Kiran_Reel_System_PRD.docx
-Kiran_Reel_System_PRD_extracted.txt
+docs/
 strategy_dump.json
-parse_excel.js
 test-generate.js
 test.py
 test_eleven.py
@@ -32,8 +29,6 @@ CLAUDE.md
 # Unused/internal files inside public/ (never expose PRDs/audio artifacts in container)
 public/audio/
 public/*.pdf
-public/dr_kiran_content_buckets_v3.csv
-public/little_fern_reel_engine_flow.md
 
 # Optional: uncomment once sample preview MP4s (~53 MB) are moved to Cloudinary/CDN
 # public/*.mp4
