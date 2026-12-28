@@ -9,7 +9,7 @@ export const maxDuration = 800;
 
 export async function POST(req: Request) {
   try {
-    const { audioUrl, selectedAvatar, avatarEngine, targetDuration, actualDuration } = await req.json();
+    const { audioUrl, selectedAvatar, avatarEngine, targetDuration, actualDuration, product } = await req.json();
 
     if (!audioUrl) {
       return NextResponse.json({ error: 'Missing audioUrl' }, { status: 400 });
@@ -17,18 +17,41 @@ export async function POST(req: Request) {
 
     const heygenApiKey = process.env.HEYGEN_API_KEY;
 
-    // Map the selected string to specific environment variables
-    const avatarEnvMap: Record<string, string | undefined> = {
-      "Casual": process.env.HEYGEN_AVATAR_ID_CASUAL,
-      "Scrub": process.env.HEYGEN_AVATAR_ID_SCRUB,
-      "Formal": process.env.HEYGEN_AVATAR_ID_FORMAL,
-      "Studio": process.env.HEYGEN_AVATAR_ID_STUDIO,
-    };
+    const normalizedProduct =
+      product === 'buildohub' || product === 'planohub' ? product : null;
+    const productKey = normalizedProduct ? normalizedProduct.toUpperCase() : null;
+    const normalizedLook = typeof selectedAvatar === 'string' ? selectedAvatar.trim().toLowerCase() : '';
+    // Map legacy "scrub" look name to "site" while keeping legacy env var fallback.
+    const lookKey =
+      normalizedLook === 'casual' || normalizedLook === 'formal' || normalizedLook === 'studio'
+        ? normalizedLook.toUpperCase()
+        : normalizedLook === 'site' || normalizedLook === 'scrub'
+          ? 'SITE'
+          : null;
 
-    // Use the specific ID if it exists, otherwise fallback to the default ID
-    const heygenAvatarId = (selectedAvatar ? avatarEnvMap[selectedAvatar] : null)
-      || process.env.NEXT_PUBLIC_HEYGEN_AVATAR_ID
-      || process.env.HEYGEN_AVATAR_ID;
+    // Precedence: product+look -> product default -> global look (incl. legacy SCRUB) -> global default
+    const candidateAvatarIds: Array<string | undefined> = [];
+    if (productKey && lookKey) {
+      candidateAvatarIds.push(process.env[`HEYGEN_AVATAR_ID_${productKey}_${lookKey}`]);
+      if (lookKey === 'SITE') {
+        candidateAvatarIds.push(process.env[`HEYGEN_AVATAR_ID_${productKey}_SCRUB`]);
+      }
+    }
+    if (productKey) {
+      candidateAvatarIds.push(process.env[`HEYGEN_AVATAR_ID_${productKey}`]);
+    }
+    if (lookKey) {
+      candidateAvatarIds.push(process.env[`HEYGEN_AVATAR_ID_${lookKey}`]);
+      if (lookKey === 'SITE') {
+        candidateAvatarIds.push(process.env.HEYGEN_AVATAR_ID_SCRUB);
+      }
+    }
+    candidateAvatarIds.push(
+      process.env.NEXT_PUBLIC_HEYGEN_AVATAR_ID,
+      process.env.HEYGEN_AVATAR_ID,
+    );
+
+    const heygenAvatarId = candidateAvatarIds.find((id) => Boolean(id && id.trim()))?.trim();
 
     if (!heygenApiKey || !heygenAvatarId) {
       return NextResponse.json({ error: 'HeyGen API Key or Avatar ID missing' }, { status: 500 });

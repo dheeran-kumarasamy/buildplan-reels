@@ -111,7 +111,11 @@ const EXCEL_TEMPLATES = [
   "Q&A Session",
 ];
 
-const AVATAR_LOOKS = ["Casual", "Scrub", "Formal", "Studio"];
+const AVATAR_LOOKS = ["Casual", "Site", "Formal", "Studio"];
+const AVATAR_PERSONAS: Record<ProductId, string> = {
+  buildohub: "Construction Procurement & Civil Engineering Specialist",
+  planohub: "Architect & Project Planning Lead",
+};
 const BROLL_OPTIONS = ["Minimal", "Standard", "High"];
 
 const TEMPLATE_PREVIEWS: Record<string, { desc: string; videoUrl: string }> = {
@@ -464,6 +468,7 @@ export default function Home() {
         body: JSON.stringify({
           audioUrl,
           selectedAvatar: selectedAvatarLook,
+          product: selectedProduct,
           avatarEngine: activeAvatarEngine.engineType,
           targetDuration,
           actualDuration: actualAudioDuration ?? targetDuration,
@@ -1328,7 +1333,12 @@ export default function Home() {
 
           <div className="space-y-6">
             <div>
-              <h3 className="text-base font-bold text-white mb-3">Avatar Look Preset</h3>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                <h3 className="text-base font-bold text-white">Avatar Look Preset</h3>
+                <span className="text-xs text-indigo-300">
+                  {activeProduct?.name} — {AVATAR_PERSONAS[selectedProduct]}
+                </span>
+              </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {AVATAR_LOOKS.map((look) => (
                   <button
@@ -1346,7 +1356,11 @@ export default function Home() {
                         selectedAvatarLook === look ? "border-primary" : "border-indigo-900"
                       }`}
                     >
-                      <img src={`/${look.toLowerCase()}.png`} alt={look} className="w-full h-full object-cover" />
+                      <img
+                        src={`/avatars/${selectedProduct}/${look.toLowerCase()}.png`}
+                        alt={`${activeProduct?.name ?? selectedProduct} ${look}`}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                     <span className="font-semibold text-gray-200 text-sm">{look}</span>
                   </button>
