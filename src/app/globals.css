@@ -3,29 +3,37 @@
 @theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-primary: #f97316;
-  --color-primary-hover: #ea580c;
-  --color-olive: #556b2f;
-  --color-olive-hover: #465a26;
-  --color-olive-soft: #f2f4ec;
-  --color-olive-border: #a8ae8a;
-  --color-charcoal: #1e293b;
-  --color-charcoal-deep: #0f172a;
+  --color-primary: #b6f500;
+  --color-primary-hover: #a2db00;
+  --color-teal: #0b2e33;
+  --color-teal-rich: #0f4c52;
+  --color-teal-deep: #061c20;
+  --color-teal-soft: #e6efef;
+  --color-teal-border: #8eb0b0;
+  --color-pearl: #f4f6f5;
+  --color-pearl-soft: #e8efee;
+  --color-lime-soft: #f4fce3;
+  --color-lime-border: #84cc16;
+  --color-lime-text: #3f6212;
 }
 
 :root {
-  --background: #f8fafc;
-  --foreground: #1e293b;
-  --primary: #f97316;
-  --primary-hover: #ea580c;
-  --olive: #556b2f;
-  --olive-hover: #465a26;
-  --olive-soft: #f2f4ec;
-  --olive-border: #a8ae8a;
-  --charcoal: #1e293b;
-  --charcoal-deep: #0f172a;
+  --background: #f4f6f5;
+  --foreground: #0b2e33;
+  --primary: #b6f500;
+  --primary-hover: #a2db00;
+  --teal: #0b2e33;
+  --teal-rich: #0f4c52;
+  --teal-deep: #061c20;
+  --teal-soft: #e6efef;
+  --teal-border: #8eb0b0;
+  --pearl: #f4f6f5;
   --card: #ffffff;
-  --card-border: #e5e7eb;
+  --card-border: #d8e1e0;
+}
+
+html {
+  background-color: var(--background);
 }
 
 body {
@@ -34,10 +42,10 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   min-height: 100vh;
   background-image:
-    radial-gradient(circle at 12% -10%, rgba(85, 107, 47, 0.08) 0%, transparent 42%),
-    radial-gradient(circle at 88% -8%, rgba(249, 115, 22, 0.09) 0%, transparent 38%);
+    radial-gradient(circle at 12% -10%, rgba(11, 46, 51, 0.1) 0%, transparent 44%),
+    radial-gradient(circle at 88% -8%, rgba(182, 245, 0, 0.18) 0%, transparent 40%);
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-size: 100% 100%;
 }
 
 .glass-card {
@@ -45,12 +53,12 @@ body {
   border: 1px solid var(--card-border);
   border-radius: 16px;
   box-shadow:
-    0 4px 24px -6px rgba(15, 23, 42, 0.07),
-    0 1px 3px rgba(15, 23, 42, 0.04);
+    0 6px 26px -6px rgba(11, 46, 51, 0.09),
+    0 1px 3px rgba(11, 46, 51, 0.04);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #556b2f 0%, #f97316 100%);
+  background: linear-gradient(135deg, #0b2e33 0%, #0f4c52 48%, #65a30d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

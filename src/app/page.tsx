@@ -576,20 +576,20 @@ export default function Home() {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="glass-card p-10 sm:p-12 max-w-md w-full text-center space-y-6">
-          <div className="mx-auto w-20 h-20 bg-[#f2f4ec] rounded-full flex items-center justify-center mb-2 border border-[#a8ae8a]">
-            <UserCheck size={32} className="text-[#556b2f]" />
+          <div className="mx-auto w-20 h-20 bg-[#e6efef] rounded-full flex items-center justify-center mb-2 border border-[#8eb0b0]">
+            <UserCheck size={32} className="text-[#0f4c52]" />
           </div>
           <div>
-            <h1 className="text-3xl font-extrabold text-[#1e293b] tracking-tight">
+            <h1 className="text-3xl font-extrabold text-[#0b2e33] tracking-tight">
               Ohub <span className="gradient-text">Reels</span>
             </h1>
-            <p className="text-[#64748b] text-sm mt-2">
+            <p className="text-[#4b6b6f] text-sm mt-2">
               Log in to the Buildohub &amp; Planohub Reel Engine
             </p>
           </div>
           <button
             onClick={() => setIsLoggedIn(true)}
-            className="w-full py-3.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-xl font-bold transition-all shadow-sm"
+            className="w-full py-3.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-xl font-bold transition-all shadow-sm"
           >
             Log In
           </button>
@@ -604,7 +604,7 @@ export default function Home() {
     Boolean(audioUrl) && (!durationVariance?.isMaterial || durationMismatchApproved);
 
   const renderFooter = (rightContent?: React.ReactNode) => (
-    <div className="pt-6 border-t border-[#e5e7eb] flex flex-wrap items-center justify-between gap-4">
+    <div className="pt-6 border-t border-[#d8e1e0] flex flex-wrap items-center justify-between gap-4">
       <button
         type="button"
         onClick={() => {
@@ -614,7 +614,7 @@ export default function Home() {
           }
         }}
         disabled={stage === 1}
-        className="px-5 py-2.5 bg-white hover:bg-[#f1f5f9] text-[#1e293b] border border-[#cbd5e1] rounded-lg font-semibold text-sm flex items-center gap-2 transition-all disabled:opacity-35 disabled:cursor-not-allowed"
+        className="px-5 py-2.5 bg-white hover:bg-[#e8efee] text-[#0b2e33] border border-[#b9c9c7] rounded-lg font-semibold text-sm flex items-center gap-2 transition-all disabled:opacity-35 disabled:cursor-not-allowed"
       >
         <ArrowLeft size={16} /> Back
       </button>
@@ -627,24 +627,24 @@ export default function Home() {
       {/* Header */}
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
         <div>
-          <h1 className="text-4xl font-extrabold text-[#1e293b] tracking-tight">
+          <h1 className="text-4xl font-extrabold text-[#0b2e33] tracking-tight">
             Ohub <span className="gradient-text">Reels</span>
           </h1>
-          <p className="text-[#64748b] text-sm mt-1">
+          <p className="text-[#4b6b6f] text-sm mt-1">
             Product → Avatar → Topic &amp; Duration → Script → Voice → B-Roll → Final Video
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="px-3 py-1.5 rounded-full bg-[#f2f4ec] text-[#556b2f] border border-[#a8ae8a]/70 font-semibold">
+          <span className="px-3 py-1.5 rounded-full bg-[#e6efef] text-[#0f4c52] border border-[#8eb0b0]/70 font-semibold">
             {activeProduct?.name}
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-[#f2f4ec] text-[#556b2f] border border-[#a8ae8a]/70 font-semibold">
+          <span className="px-3 py-1.5 rounded-full bg-[#e6efef] text-[#0f4c52] border border-[#8eb0b0]/70 font-semibold">
             {activeLanguage.shortLabel}
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-[#f1f5f9] text-[#1e293b] border border-[#cbd5e1] font-semibold">
+          <span className="px-3 py-1.5 rounded-full bg-[#e8efee] text-[#0b2e33] border border-[#b9c9c7] font-semibold">
             {activeAvatarEngine.label} ({activeAvatarEngine.engineType})
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-[#fff7ed] text-[#ea580c] border border-[#fed7aa] font-semibold flex items-center gap-1">
+          <span className="px-3 py-1.5 rounded-full bg-[#f4fce3] text-[#3f6212] border border-[#bef264] font-semibold flex items-center gap-1">
             <Clock size={12} /> Target: {targetDuration}s
           </span>
           {actualAudioDuration !== null && (
@@ -658,12 +658,12 @@ export default function Home() {
       {/* 10-Step Clickable Workflow Stepper */}
       <div className="max-w-5xl mx-auto mb-8 overflow-x-auto pb-2">
         <div className="flex items-center justify-between min-w-[680px] relative px-2">
-          <div className="absolute top-4 left-6 right-6 h-0.5 bg-[#e5e7eb] z-0" />
+          <div className="absolute top-4 left-6 right-6 h-0.5 bg-[#d8e1e0] z-0" />
           <div
             className="absolute top-4 left-6 h-0.5 z-0 transition-all duration-300"
             style={{
               width: `calc(${((activeStepNumber - 1) / 9) * 100}% - 24px)`,
-              background: "linear-gradient(90deg, #556b2f 0%, #f97316 100%)",
+              background: "linear-gradient(90deg, #0b2e33 0%, #b6f500 100%)",
             }}
           />
           {WORKFLOW_STEPS.map((item) => {
@@ -691,12 +691,12 @@ export default function Home() {
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                     isActive
-                      ? "bg-[#f97316] text-white ring-4 ring-[#f97316]/20 shadow-sm"
+                      ? "bg-[#b6f500] text-[#0b2e33] ring-4 ring-[#b6f500]/35 shadow-sm"
                       : isComplete
-                        ? "bg-[#556b2f] text-white group-hover:bg-[#465a26] group-hover:ring-4 group-hover:ring-[#556b2f]/20 group-hover:scale-105"
+                        ? "bg-[#0b2e33] text-[#b6f500] group-hover:bg-[#0f4c52] group-hover:ring-4 group-hover:ring-[#0b2e33]/20 group-hover:scale-105"
                         : isClickable
-                          ? "bg-white text-[#1e293b] border-2 border-[#a8ae8a] group-hover:border-[#f97316] group-hover:text-[#ea580c] group-hover:scale-105"
-                          : "bg-[#f1f5f9] text-[#94a3b8] border border-[#e5e7eb]"
+                          ? "bg-white text-[#0b2e33] border-2 border-[#8eb0b0] group-hover:border-[#84cc16] group-hover:text-[#3f6212] group-hover:scale-105"
+                          : "bg-[#e8efee] text-[#7c9497] border border-[#d8e1e0]"
                   }`}
                 >
                   {item.num}
@@ -704,12 +704,12 @@ export default function Home() {
                 <span
                   className={`text-[11px] font-semibold transition-colors ${
                     isActive
-                      ? "text-[#ea580c]"
+                      ? "text-[#3f6212]"
                       : isComplete
-                        ? "text-[#556b2f] group-hover:text-[#1e293b]"
+                        ? "text-[#0f4c52] group-hover:text-[#0b2e33]"
                         : isClickable
-                          ? "text-[#1e293b] group-hover:text-[#ea580c]"
-                          : "text-[#94a3b8]"
+                          ? "text-[#0b2e33] group-hover:text-[#3f6212]"
+                          : "text-[#7c9497]"
                   }`}
                 >
                   {item.label}
@@ -741,10 +741,10 @@ export default function Home() {
         <div className="glass-card p-6 sm:p-8 max-w-5xl mx-auto space-y-8">
           <div className="space-y-4">
             <div>
-              <h2 className="text-2xl font-bold text-[#1e293b] flex items-center gap-2">
-                <Layers className="text-[#556b2f]" /> 1. Select Product &amp; Video Language
+              <h2 className="text-2xl font-bold text-[#0b2e33] flex items-center gap-2">
+                <Layers className="text-[#0f4c52]" /> 1. Select Product &amp; Video Language
               </h2>
-              <p className="text-sm text-[#64748b] mt-1">
+              <p className="text-sm text-[#4b6b6f] mt-1">
                 Choose the product profile and narration language upfront — this controls topics, script, word count, voice, and captions.
               </p>
             </div>
@@ -769,23 +769,23 @@ export default function Home() {
                     }}
                     className={`p-6 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? "bg-[#fff7ed] border-[#f97316] ring-1 ring-[#f97316]/30 shadow-sm"
-                        : "bg-[#f8fafc] border-[#e5e7eb] hover:border-[#a8ae8a] hover:bg-white"
+                        ? "bg-[#f4fce3] border-[#84cc16] ring-1 ring-[#b6f500]/60 shadow-sm"
+                        : "bg-[#f4f6f5] border-[#d8e1e0] hover:border-[#8eb0b0] hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xl font-bold text-[#1e293b]">{product.name}</span>
-                      {isSelected && <CheckCircle2 size={20} className="text-[#f97316]" />}
+                      <span className="text-xl font-bold text-[#0b2e33]">{product.name}</span>
+                      {isSelected && <CheckCircle2 size={20} className="text-[#4d7c0f]" />}
                     </div>
-                    <p className="text-xs text-[#64748b]">{product.tagline}</p>
+                    <p className="text-xs text-[#4b6b6f]">{product.tagline}</p>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="space-y-3 pt-6 border-t border-[#e5e7eb]">
-            <h3 className="text-lg font-bold text-[#1e293b]">Video Language</h3>
+          <div className="space-y-3 pt-6 border-t border-[#d8e1e0]">
+            <h3 className="text-lg font-bold text-[#0b2e33]">Video Language</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {LANGUAGES.map((lang) => {
                 const isSelected = selectedLanguage === lang.id;
@@ -804,15 +804,15 @@ export default function Home() {
                     }}
                     className={`p-4 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? "bg-[#fff7ed] border-[#f97316] ring-1 ring-[#f97316]/30 shadow-sm"
-                        : "bg-[#f8fafc] border-[#e5e7eb] hover:border-[#a8ae8a] hover:bg-white"
+                        ? "bg-[#f4fce3] border-[#84cc16] ring-1 ring-[#b6f500]/60 shadow-sm"
+                        : "bg-[#f4f6f5] border-[#d8e1e0] hover:border-[#8eb0b0] hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="text-sm font-bold text-[#1e293b]">{lang.shortLabel}</span>
-                      {isSelected && <CheckCircle2 size={15} className="text-[#f97316] shrink-0" />}
+                      <span className="text-sm font-bold text-[#0b2e33]">{lang.shortLabel}</span>
+                      {isSelected && <CheckCircle2 size={15} className="text-[#4d7c0f] shrink-0" />}
                     </div>
-                    <p className="text-[11px] text-[#64748b]">{lang.description}</p>
+                    <p className="text-[11px] text-[#4b6b6f]">{lang.description}</p>
                   </button>
                 );
               })}
@@ -822,7 +822,7 @@ export default function Home() {
           {renderFooter(
             <button
               onClick={() => goToStage(2)}
-              className="px-7 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
+              className="px-7 py-2.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
             >
               Next: Select Avatar <ArrowRight size={17} />
             </button>
@@ -834,10 +834,10 @@ export default function Home() {
       {stage === 2 && (
         <div className="glass-card p-6 sm:p-8 max-w-5xl mx-auto space-y-6">
           <div>
-            <h2 className="text-2xl font-bold text-[#1e293b] flex items-center gap-2">
-              <Cpu className="text-[#556b2f]" /> 2. Select Avatar Engine
+            <h2 className="text-2xl font-bold text-[#0b2e33] flex items-center gap-2">
+              <Cpu className="text-[#0f4c52]" /> 2. Select Avatar Engine
             </h2>
-            <p className="text-sm text-[#64748b] mt-1">
+            <p className="text-sm text-[#4b6b6f] mt-1">
               Maps directly to HeyGen rendering engine (3 / 4 / 5 / 6) used during final video generation.
             </p>
           </div>
@@ -851,21 +851,21 @@ export default function Home() {
                   onClick={() => setSelectedAvatarVersion(engine.version)}
                   className={`p-5 rounded-xl border text-left transition-all flex flex-col gap-2 ${
                     isSelected
-                      ? "bg-[#fff7ed] border-[#f97316] ring-1 ring-[#f97316]/30 shadow-sm"
-                      : "bg-[#f8fafc] border-[#e5e7eb] hover:border-[#a8ae8a] hover:bg-white"
+                      ? "bg-[#f4fce3] border-[#84cc16] ring-1 ring-[#b6f500]/60 shadow-sm"
+                      : "bg-[#f4f6f5] border-[#d8e1e0] hover:border-[#8eb0b0] hover:bg-white"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className={`text-2xl font-extrabold ${isSelected ? "text-[#ea580c]" : "text-[#1e293b]"}`}>
+                    <span className={`text-2xl font-extrabold ${isSelected ? "text-[#3f6212]" : "text-[#0b2e33]"}`}>
                       {engine.version}
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded bg-[#f2f4ec] border border-[#a8ae8a]/60 text-[#556b2f] font-semibold">
+                    <span className="text-xs px-2 py-0.5 rounded bg-[#e6efef] border border-[#8eb0b0]/60 text-[#0f4c52] font-semibold">
                       {engine.rateLabel}
                     </span>
                   </div>
-                  <div className="text-sm font-bold text-[#1e293b]">{engine.label}</div>
-                  <div className="text-[11px] font-mono text-[#64748b]">{engine.engineType}</div>
-                  <p className="text-xs text-[#64748b] mt-1">{engine.description}</p>
+                  <div className="text-sm font-bold text-[#0b2e33]">{engine.label}</div>
+                  <div className="text-[11px] font-mono text-[#4b6b6f]">{engine.engineType}</div>
+                  <p className="text-xs text-[#4b6b6f] mt-1">{engine.description}</p>
                 </button>
               );
             })}
@@ -874,7 +874,7 @@ export default function Home() {
           {renderFooter(
             <button
               onClick={enterTopicStage}
-              className="px-7 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
+              className="px-7 py-2.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
             >
               Next: Topic &amp; Duration <ArrowRight size={17} />
             </button>
@@ -890,11 +890,11 @@ export default function Home() {
             <div className="lg:col-span-2 space-y-5">
               <div className="flex flex-wrap justify-between items-start gap-3">
                 <div>
-                  <h2 className="text-2xl font-bold text-[#1e293b] flex items-center gap-2">
-                    <Sparkles className="text-[#556b2f]" /> 3. Select or Enter Topic
+                  <h2 className="text-2xl font-bold text-[#0b2e33] flex items-center gap-2">
+                    <Sparkles className="text-[#0f4c52]" /> 3. Select or Enter Topic
                   </h2>
-                  <p className="text-xs text-[#64748b] mt-1">
-                    Showing topics tailored for <strong className="text-[#556b2f]">{activeProduct?.name}</strong>
+                  <p className="text-xs text-[#4b6b6f] mt-1">
+                    Showing topics tailored for <strong className="text-[#0f4c52]">{activeProduct?.name}</strong>
                     {activeProduct?.tagline ? ` — ${activeProduct.tagline}` : ""}.
                   </p>
                 </div>
@@ -903,7 +903,7 @@ export default function Home() {
                     type="button"
                     onClick={() => handleGenerateTopics()}
                     disabled={isGeneratingTopics}
-                    className="flex items-center gap-2 text-xs px-3.5 py-2 bg-[#f2f4ec] text-[#556b2f] hover:bg-[#e7ecd9] rounded-lg transition-colors disabled:opacity-50 border border-[#a8ae8a] font-semibold"
+                    className="flex items-center gap-2 text-xs px-3.5 py-2 bg-[#e6efef] text-[#0f4c52] hover:bg-[#d6e5e5] rounded-lg transition-colors disabled:opacity-50 border border-[#8eb0b0] font-semibold"
                   >
                     {isGeneratingTopics ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
                     Refresh {activeProduct?.name} Topics
@@ -912,14 +912,14 @@ export default function Home() {
               </div>
 
               {/* Explicit Suggested vs Custom Topic Toggle */}
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#f1f5f9] border border-[#e5e7eb] rounded-xl">
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#e8efee] border border-[#d8e1e0] rounded-xl">
                 <button
                   type="button"
                   onClick={() => setTopicMode("suggested")}
                   className={`py-2.5 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
                     topicMode === "suggested"
-                      ? "bg-[#1e293b] text-white shadow-sm"
-                      : "text-[#64748b] hover:text-[#1e293b]"
+                      ? "bg-[#0b2e33] text-white shadow-sm"
+                      : "text-[#4b6b6f] hover:text-[#0b2e33]"
                   }`}
                 >
                   <Sparkles size={15} /> Suggested Topics
@@ -929,8 +929,8 @@ export default function Home() {
                   onClick={() => setTopicMode("custom")}
                   className={`py-2.5 px-4 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
                     topicMode === "custom"
-                      ? "bg-[#1e293b] text-white shadow-sm"
-                      : "text-[#64748b] hover:text-[#1e293b]"
+                      ? "bg-[#0b2e33] text-white shadow-sm"
+                      : "text-[#4b6b6f] hover:text-[#0b2e33]"
                   }`}
                 >
                   <Edit3 size={15} /> Custom Topic
@@ -938,9 +938,9 @@ export default function Home() {
               </div>
 
               {topicMode === "custom" ? (
-                <div className="space-y-4 bg-[#f8fafc] border border-[#e5e7eb] rounded-xl p-5">
+                <div className="space-y-4 bg-[#f4f6f5] border border-[#d8e1e0] rounded-xl p-5">
                   <div>
-                    <label className="block text-sm font-semibold text-[#1e293b] mb-2">
+                    <label className="block text-sm font-semibold text-[#0b2e33] mb-2">
                       Enter your custom {activeProduct?.name} topic
                     </label>
                     <textarea
@@ -948,11 +948,11 @@ export default function Home() {
                       onChange={(e) => setTopic(e.target.value)}
                       placeholder={`e.g., How ${activeProduct?.name} helps teams avoid delays and cost overruns`}
                       rows={3}
-                      className="w-full px-4 py-3 bg-white border border-[#cbd5e1] rounded-lg focus:border-[#f97316] focus:ring-2 focus:ring-[#f97316]/20 text-[#1e293b] placeholder-[#94a3b8] outline-none text-base resize-none"
+                      className="w-full px-4 py-3 bg-white border border-[#b9c9c7] rounded-lg focus:border-[#84cc16] focus:ring-2 focus:ring-[#b6f500]/45 text-[#0b2e33] placeholder-[#7c9497] outline-none text-base resize-none"
                     />
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-xs text-[#64748b]">
+                    <span className="text-xs text-[#4b6b6f]">
                       {topic.trim()
                         ? `Ready to generate a ${targetDuration}s script (${wordRange.min}–${wordRange.max} words).`
                         : "Type a topic above, then click Generate Script below."}
@@ -964,7 +964,7 @@ export default function Home() {
                         void handleGenerateTopics(topic);
                       }}
                       disabled={!topic.trim() || isGeneratingTopics}
-                      className="text-xs px-3 py-2 bg-[#f2f4ec] hover:bg-[#e7ecd9] text-[#556b2f] border border-[#a8ae8a] rounded-lg font-semibold disabled:opacity-40"
+                      className="text-xs px-3 py-2 bg-[#e6efef] hover:bg-[#d6e5e5] text-[#0f4c52] border border-[#8eb0b0] rounded-lg font-semibold disabled:opacity-40"
                     >
                       Get 3 AI Angles for This Topic
                     </button>
@@ -979,17 +979,17 @@ export default function Home() {
                         key={idx}
                         className={`flex flex-col gap-3 p-5 rounded-xl border transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#fff7ed] border-[#f97316] ring-1 ring-[#f97316]/30 shadow-sm"
-                            : "bg-[#f8fafc] border-[#e5e7eb] hover:border-[#a8ae8a] hover:bg-white"
+                            ? "bg-[#f4fce3] border-[#84cc16] ring-1 ring-[#b6f500]/60 shadow-sm"
+                            : "bg-[#f4f6f5] border-[#d8e1e0] hover:border-[#8eb0b0] hover:bg-white"
                         }`}
                         onClick={() => setTopic(item.topic)}
                       >
                         <div className="flex justify-between items-start gap-4">
                           <div className="flex-1 space-y-2">
-                            <h3 className="text-[#1e293b] font-bold text-base leading-snug">{item.topic}</h3>
+                            <h3 className="text-[#0b2e33] font-bold text-base leading-snug">{item.topic}</h3>
                             {item.primaryTemplate && (
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-xs bg-[#f2f4ec] text-[#556b2f] px-2 py-1 rounded-md border border-[#a8ae8a]/70 flex items-center gap-1 font-medium">
+                                <span className="text-xs bg-[#e6efef] text-[#0f4c52] px-2 py-1 rounded-md border border-[#8eb0b0]/70 flex items-center gap-1 font-medium">
                                   <Video size={12} /> {manualOverrides[item.topic] || item.primaryTemplate}
                                   {item.secondaryTemplate && !manualOverrides[item.topic]
                                     ? ` + ${item.secondaryTemplate}`
@@ -1000,7 +1000,7 @@ export default function Home() {
                                     e.stopPropagation();
                                     setPreviewTemplateModal(manualOverrides[item.topic] || item.primaryTemplate || null);
                                   }}
-                                  className="text-xs text-[#ea580c] hover:text-[#c2410c] font-semibold underline"
+                                  className="text-xs text-[#3f6212] hover:text-[#2d4a0b] font-semibold underline"
                                 >
                                   View sample
                                 </button>
@@ -1009,23 +1009,23 @@ export default function Home() {
                           </div>
                           {item.reasoning && (
                             <div className="group relative" onClick={(e) => e.stopPropagation()}>
-                              <Info size={18} className="text-[#64748b] hover:text-[#f97316] cursor-help" />
-                              <div className="absolute right-0 top-6 w-72 p-4 bg-white border border-[#cbd5e1] rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20 text-xs space-y-2">
+                              <Info size={18} className="text-[#4b6b6f] hover:text-[#3f6212] cursor-help" />
+                              <div className="absolute right-0 top-6 w-72 p-4 bg-white border border-[#b9c9c7] rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20 text-xs space-y-2">
                                 <div>
-                                  <strong className="text-[#556b2f] block mb-1">Why perfect?</strong>
+                                  <strong className="text-[#0f4c52] block mb-1">Why perfect?</strong>
                                   {Array.isArray(item.reasoning.perfectForYou) ? (
-                                    <ul className="list-disc pl-4 text-[#1e293b] space-y-1">
+                                    <ul className="list-disc pl-4 text-[#0b2e33] space-y-1">
                                       {item.reasoning.perfectForYou.map((pt, i) => (
                                         <li key={i}>{pt}</li>
                                       ))}
                                     </ul>
                                   ) : (
-                                    <p className="text-[#1e293b]">{item.reasoning.perfectForYou}</p>
+                                    <p className="text-[#0b2e33]">{item.reasoning.perfectForYou}</p>
                                   )}
                                 </div>
                                 <div>
-                                  <strong className="text-[#ea580c] block mb-1">Why audience wants this?</strong>
-                                  <p className="text-[#1e293b]">{item.reasoning.audienceWantsThis}</p>
+                                  <strong className="text-[#3f6212] block mb-1">Why audience wants this?</strong>
+                                  <p className="text-[#0b2e33]">{item.reasoning.audienceWantsThis}</p>
                                 </div>
                               </div>
                             </div>
@@ -1033,9 +1033,9 @@ export default function Home() {
                         </div>
 
                         {isSelected && (
-                          <div className="pt-3 border-t border-[#fed7aa] space-y-3" onClick={(e) => e.stopPropagation()}>
-                            <p className="text-xs text-[#1e293b] italic">
-                              <span className="text-[#64748b] not-italic font-medium">Reason:</span>{" "}
+                          <div className="pt-3 border-t border-[#bef264] space-y-3" onClick={(e) => e.stopPropagation()}>
+                            <p className="text-xs text-[#0b2e33] italic">
+                              <span className="text-[#4b6b6f] not-italic font-medium">Reason:</span>{" "}
                               {item.templateReasoning || "N/A"}
                             </p>
                             <div className="flex flex-wrap gap-2">
@@ -1045,7 +1045,7 @@ export default function Home() {
                                     onClick={() =>
                                       setConfirmedTopics((prev) => ({ ...prev, [item.topic]: true }))
                                     }
-                                    className="px-3 py-1.5 bg-[#556b2f] hover:bg-[#465a26] text-white rounded-md text-xs font-semibold"
+                                    className="px-3 py-1.5 bg-[#0b2e33] hover:bg-[#0f4c52] text-white rounded-md text-xs font-semibold"
                                   >
                                     Confirm Template
                                   </button>
@@ -1056,13 +1056,13 @@ export default function Home() {
                                         [item.topic]: !prev[item.topic],
                                       }))
                                     }
-                                    className="px-3 py-1.5 bg-white hover:bg-[#f1f5f9] text-[#1e293b] border border-[#cbd5e1] rounded-md text-xs font-semibold"
+                                    className="px-3 py-1.5 bg-white hover:bg-[#e8efee] text-[#0b2e33] border border-[#b9c9c7] rounded-md text-xs font-semibold"
                                   >
                                     Change Template
                                   </button>
                                 </>
                               ) : (
-                                <span className="px-3 py-1 bg-[#f2f4ec] text-[#556b2f] border border-[#a8ae8a] rounded-md text-xs font-semibold flex items-center gap-1.5">
+                                <span className="px-3 py-1 bg-[#e6efef] text-[#0f4c52] border border-[#8eb0b0] rounded-md text-xs font-semibold flex items-center gap-1.5">
                                   <UserCheck size={14} /> Template Confirmed
                                 </span>
                               )}
@@ -1077,7 +1077,7 @@ export default function Home() {
                                       [item.topic]: e.target.value,
                                     }))
                                   }
-                                  className="flex-1 bg-white border border-[#cbd5e1] text-xs rounded-md p-2 text-[#1e293b] outline-none focus:border-[#f97316]"
+                                  className="flex-1 bg-white border border-[#b9c9c7] text-xs rounded-md p-2 text-[#0b2e33] outline-none focus:border-[#84cc16]"
                                 >
                                   {EXCEL_TEMPLATES.map((t) => (
                                     <option key={t} value={t}>
@@ -1089,7 +1089,7 @@ export default function Home() {
                                   onClick={() =>
                                     setConfirmedTopics((prev) => ({ ...prev, [item.topic]: true }))
                                   }
-                                  className="px-3 py-1.5 bg-[#556b2f] hover:bg-[#465a26] text-white rounded-md text-xs font-semibold"
+                                  className="px-3 py-1.5 bg-[#0b2e33] hover:bg-[#0f4c52] text-white rounded-md text-xs font-semibold"
                                 >
                                   Apply
                                 </button>
@@ -1102,7 +1102,7 @@ export default function Home() {
                   })}
                 </div>
               ) : (
-                <div className="py-10 text-center text-[#64748b] text-sm bg-[#f8fafc] border border-dashed border-[#cbd5e1] rounded-xl">
+                <div className="py-10 text-center text-[#4b6b6f] text-sm bg-[#f4f6f5] border border-dashed border-[#b9c9c7] rounded-xl">
                   {isGeneratingTopics
                     ? "Generating topic suggestions..."
                     : "No suggestions loaded yet. Enter a custom topic above or click Refresh Topics."}
@@ -1113,13 +1113,13 @@ export default function Home() {
             {/* Right: Duration Selector (Step 4) */}
             <div
               id="duration-panel"
-              className="bg-[#f8fafc] border border-[#e5e7eb] rounded-xl p-5 space-y-5 h-fit"
+              className="bg-[#f4f6f5] border border-[#d8e1e0] rounded-xl p-5 space-y-5 h-fit"
             >
               <div>
-                <h2 className="text-xl font-bold text-[#1e293b] flex items-center gap-2">
-                  <Clock className="text-[#556b2f]" /> 4. Video Duration
+                <h2 className="text-xl font-bold text-[#0b2e33] flex items-center gap-2">
+                  <Clock className="text-[#0f4c52]" /> 4. Video Duration
                 </h2>
-                <p className="text-xs text-[#64748b] mt-1">
+                <p className="text-xs text-[#4b6b6f] mt-1">
                   Selected upfront to control script length, voice timing check, B-roll plan, and final render.
                 </p>
               </div>
@@ -1135,14 +1135,14 @@ export default function Home() {
                       onClick={() => selectPresetDuration(sec)}
                       className={`p-3 rounded-xl border text-left transition-all ${
                         isSelected
-                          ? "bg-[#fff7ed] border-[#f97316] ring-1 ring-[#f97316]/30 shadow-sm"
-                          : "bg-white border-[#e5e7eb] hover:border-[#a8ae8a]"
+                          ? "bg-[#f4fce3] border-[#84cc16] ring-1 ring-[#b6f500]/60 shadow-sm"
+                          : "bg-white border-[#d8e1e0] hover:border-[#8eb0b0]"
                       }`}
                     >
-                      <div className={`text-lg font-extrabold ${isSelected ? "text-[#ea580c]" : "text-[#1e293b]"}`}>
+                      <div className={`text-lg font-extrabold ${isSelected ? "text-[#3f6212]" : "text-[#0b2e33]"}`}>
                         {sec}s
                       </div>
-                      <div className="text-[11px] text-[#64748b]">
+                      <div className="text-[11px] text-[#4b6b6f]">
                         {range.min}–{range.max} words
                       </div>
                     </button>
@@ -1159,8 +1159,8 @@ export default function Home() {
                   }}
                   className={`w-full py-2 px-3 rounded-lg border text-xs font-semibold transition-all ${
                     isCustomDuration
-                      ? "bg-[#fff7ed] border-[#f97316] text-[#ea580c]"
-                      : "bg-white border-[#cbd5e1] text-[#1e293b] hover:border-[#a8ae8a]"
+                      ? "bg-[#f4fce3] border-[#84cc16] text-[#3f6212]"
+                      : "bg-white border-[#b9c9c7] text-[#0b2e33] hover:border-[#8eb0b0]"
                   }`}
                 >
                   Custom Duration ({MIN_CUSTOM_DURATION}–{MAX_CUSTOM_DURATION}s)
@@ -1174,30 +1174,30 @@ export default function Home() {
                       value={customDurationInput}
                       onChange={(e) => applyCustomDuration(e.target.value)}
                       onBlur={() => setCustomDurationInput(String(targetDuration))}
-                      className="flex-1 bg-white border border-[#cbd5e1] rounded-lg px-3 py-2 text-[#1e293b] text-sm outline-none focus:border-[#f97316] focus:ring-2 focus:ring-[#f97316]/20"
+                      className="flex-1 bg-white border border-[#b9c9c7] rounded-lg px-3 py-2 text-[#0b2e33] text-sm outline-none focus:border-[#84cc16] focus:ring-2 focus:ring-[#b6f500]/45"
                     />
-                    <span className="text-xs text-[#64748b]">seconds</span>
+                    <span className="text-xs text-[#4b6b6f]">seconds</span>
                   </div>
                 )}
               </div>
 
               {/* Guideline Summary */}
-              <div className="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-2">
+              <div className="bg-white border border-[#d8e1e0] rounded-xl p-4 space-y-2">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#64748b]">Language</span>
-                  <span className="text-[#1e293b] font-bold">{activeLanguage.label}</span>
+                  <span className="text-[#4b6b6f]">Language</span>
+                  <span className="text-[#0b2e33] font-bold">{activeLanguage.label}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#64748b]">Selected duration</span>
-                  <span className="text-[#1e293b] font-bold">{targetDuration} seconds</span>
+                  <span className="text-[#4b6b6f]">Selected duration</span>
+                  <span className="text-[#0b2e33] font-bold">{targetDuration} seconds</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#64748b]">Target narration</span>
-                  <span className="text-[#556b2f] font-bold">
+                  <span className="text-[#4b6b6f]">Target narration</span>
+                  <span className="text-[#0f4c52] font-bold">
                     {wordRange.min}–{wordRange.max} words
                   </span>
                 </div>
-                <p className="text-[11px] text-[#64748b] pt-2 border-t border-[#e5e7eb]">
+                <p className="text-[11px] text-[#4b6b6f] pt-2 border-t border-[#d8e1e0]">
                   Actual duration is measured after voice generation and flagged if it drifts materially (&gt;±15% or ±5s).
                 </p>
               </div>
@@ -1209,7 +1209,7 @@ export default function Home() {
               id="generate-script-btn"
               onClick={handleGenerateScript}
               disabled={isGeneratingScript || !topic.trim()}
-              className="px-7 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
+              className="px-7 py-2.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
             >
               {isGeneratingScript ? (
                 <>
@@ -1229,13 +1229,13 @@ export default function Home() {
       {/* STEP 6: EDIT & APPROVE SCRIPT */}
       {stage === 4 && finalScript && (
         <div className="glass-card p-6 sm:p-8 max-w-5xl mx-auto space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d8e1e0] pb-4">
             <div className="flex items-center gap-2.5">
-              <Edit3 className="text-[#556b2f]" />
+              <Edit3 className="text-[#0f4c52]" />
               <div>
-                <h2 className="text-2xl font-bold text-[#1e293b]">6. Edit &amp; Approve Script</h2>
-                <p className="text-xs text-[#64748b] mt-0.5">
-                  Approve the script for a <strong className="text-[#1e293b]">{targetDuration}s</strong> target before generating voice narration.
+                <h2 className="text-2xl font-bold text-[#0b2e33]">6. Edit &amp; Approve Script</h2>
+                <p className="text-xs text-[#4b6b6f] mt-0.5">
+                  Approve the script for a <strong className="text-[#0b2e33]">{targetDuration}s</strong> target before generating voice narration.
                 </p>
               </div>
             </div>
@@ -1262,7 +1262,7 @@ export default function Home() {
                 goToStage(5);
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="px-7 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
+              className="px-7 py-2.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
             >
               <CheckCircle2 size={17} />
               Approve Script &amp; Generate Voice
@@ -1274,20 +1274,20 @@ export default function Home() {
       {/* STEP 7: VOICE NARRATION & ACTUAL DURATION CHECK */}
       {stage === 5 && (
         <div className="glass-card p-6 sm:p-8 max-w-5xl mx-auto space-y-6">
-          <div className="border-b border-[#e5e7eb] pb-4">
-            <h2 className="text-2xl font-bold text-[#1e293b] flex items-center gap-2">
-              <Mic className="text-[#556b2f]" /> 7. Generate Voice Narration
+          <div className="border-b border-[#d8e1e0] pb-4">
+            <h2 className="text-2xl font-bold text-[#0b2e33] flex items-center gap-2">
+              <Mic className="text-[#0f4c52]" /> 7. Generate Voice Narration
             </h2>
-            <p className="text-xs text-[#64748b] mt-1">
-              Script approved: <strong className="text-[#1e293b]">{scriptApproved ? "Yes" : "Review"}</strong> · Target duration:{" "}
-              <strong className="text-[#1e293b]">{targetDuration}s</strong> ({wordRange.min}–{wordRange.max} words)
+            <p className="text-xs text-[#4b6b6f] mt-1">
+              Script approved: <strong className="text-[#0b2e33]">{scriptApproved ? "Yes" : "Review"}</strong> · Target duration:{" "}
+              <strong className="text-[#0b2e33]">{targetDuration}s</strong> ({wordRange.min}–{wordRange.max} words)
             </p>
           </div>
 
           <button
             onClick={handleGenerateAudio}
             disabled={isGeneratingAudio}
-            className="w-full py-4 bg-[#556b2f] hover:bg-[#465a26] text-white rounded-xl font-bold text-base flex justify-center items-center gap-2.5 transition-all shadow-sm disabled:opacity-50"
+            className="w-full py-4 bg-[#0b2e33] hover:bg-[#0f4c52] text-white rounded-xl font-bold text-base flex justify-center items-center gap-2.5 transition-all shadow-sm disabled:opacity-50"
           >
             {isGeneratingAudio ? <Loader2 className="animate-spin" size={20} /> : <Mic size={20} />}
             {isGeneratingAudio
@@ -1299,8 +1299,8 @@ export default function Home() {
 
           {audioUrl && (
             <div className="space-y-5">
-              <div className="bg-[#f2f4ec] p-5 rounded-xl border border-[#a8ae8a]/70">
-                <h3 className="text-[#1e293b] font-semibold mb-3 text-sm">Narration Playback</h3>
+              <div className="bg-[#e6efef] p-5 rounded-xl border border-[#8eb0b0]/70">
+                <h3 className="text-[#0b2e33] font-semibold mb-3 text-sm">Narration Playback</h3>
                 <audio controls className="w-full" src={audioUrl}>
                   Your browser does not support the audio element.
                 </audio>
@@ -1308,21 +1308,21 @@ export default function Home() {
 
               {/* Actual vs Target Duration Check */}
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="bg-[#f8fafc] border border-[#e5e7eb] rounded-xl p-4">
-                  <div className="text-xs text-[#64748b]">Selected Target</div>
-                  <div className="text-2xl font-extrabold text-[#1e293b] mt-1">{targetDuration}s</div>
+                <div className="bg-[#f4f6f5] border border-[#d8e1e0] rounded-xl p-4">
+                  <div className="text-xs text-[#4b6b6f]">Selected Target</div>
+                  <div className="text-2xl font-extrabold text-[#0b2e33] mt-1">{targetDuration}s</div>
                 </div>
-                <div className="bg-[#f8fafc] border border-[#e5e7eb] rounded-xl p-4">
-                  <div className="text-xs text-[#64748b]">Actual Audio</div>
-                  <div className="text-2xl font-extrabold text-[#556b2f] mt-1">
+                <div className="bg-[#f4f6f5] border border-[#d8e1e0] rounded-xl p-4">
+                  <div className="text-xs text-[#4b6b6f]">Actual Audio</div>
+                  <div className="text-2xl font-extrabold text-[#0f4c52] mt-1">
                     {actualAudioDuration !== null ? `${actualAudioDuration}s` : "—"}
                   </div>
                 </div>
-                <div className="bg-[#f8fafc] border border-[#e5e7eb] rounded-xl p-4">
-                  <div className="text-xs text-[#64748b]">Variance</div>
+                <div className="bg-[#f4f6f5] border border-[#d8e1e0] rounded-xl p-4">
+                  <div className="text-xs text-[#4b6b6f]">Variance</div>
                   <div
                     className={`text-2xl font-extrabold mt-1 ${
-                      durationVariance?.isMaterial ? "text-[#ea580c]" : "text-green-600"
+                      durationVariance?.isMaterial ? "text-amber-600" : "text-[#0f4c52]"
                     }`}
                   >
                     {durationVariance
@@ -1333,10 +1333,10 @@ export default function Home() {
               </div>
 
               {durationVariance?.isMaterial ? (
-                <div className="p-5 rounded-xl bg-[#fff7ed] border border-[#fdba74] space-y-4">
+                <div className="p-5 rounded-xl bg-amber-50 border border-amber-300 space-y-4">
                   <div className="flex items-start gap-3">
-                    <AlertTriangle className="text-[#ea580c] shrink-0 mt-0.5" size={20} />
-                    <div className="text-sm text-[#1e293b]">
+                    <AlertTriangle className="text-amber-600 shrink-0 mt-0.5" size={20} />
+                    <div className="text-sm text-[#0b2e33]">
                       <strong>Duration differs materially from target.</strong> The generated narration is{" "}
                       <strong>{actualAudioDuration}s</strong> vs your <strong>{targetDuration}s</strong> target (
                       {durationVariance.diffSeconds > 0 ? "+" : ""}
@@ -1347,14 +1347,14 @@ export default function Home() {
                   <div className="flex flex-wrap gap-3">
                     <button
                       onClick={handleAdjustScriptForDuration}
-                      className="px-4 py-2 bg-[#f97316] hover:bg-[#ea580c] text-white font-bold rounded-lg text-sm"
+                      className="px-4 py-2 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] font-bold rounded-lg text-sm"
                     >
                       Adjust Script to Match {targetDuration}s
                     </button>
                     {!durationMismatchApproved ? (
                       <button
                         onClick={() => setDurationMismatchApproved(true)}
-                        className="px-4 py-2 bg-white hover:bg-[#f1f5f9] text-[#1e293b] border border-[#cbd5e1] font-semibold rounded-lg text-sm"
+                        className="px-4 py-2 bg-white hover:bg-[#e8efee] text-[#0b2e33] border border-[#b9c9c7] font-semibold rounded-lg text-sm"
                       >
                         Approve &amp; Proceed with {actualAudioDuration}s
                       </button>
@@ -1380,7 +1380,7 @@ export default function Home() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
               disabled={!canProceedFromVoice}
-              className="px-7 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
+              className="px-7 py-2.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
             >
               8. Configure B-Roll Settings <ArrowRight size={17} />
             </button>
@@ -1391,36 +1391,36 @@ export default function Home() {
       {/* STEP 8: CONFIGURE B-ROLL SETTINGS (NO DURATION SELECTOR HERE!) */}
       {stage === 6 && (
         <div className="glass-card p-6 sm:p-8 max-w-5xl mx-auto space-y-6">
-          <div className="border-b border-[#e5e7eb] pb-4">
-            <h2 className="text-2xl font-bold text-[#1e293b] flex items-center gap-2">
-              <Settings className="text-[#556b2f]" /> 8. Configure B-Roll Settings
+          <div className="border-b border-[#d8e1e0] pb-4">
+            <h2 className="text-2xl font-bold text-[#0b2e33] flex items-center gap-2">
+              <Settings className="text-[#0f4c52]" /> 8. Configure B-Roll Settings
             </h2>
-            <p className="text-xs text-[#64748b] mt-1">
+            <p className="text-xs text-[#4b6b6f] mt-1">
               Duration is locked from Step 4. B-roll timing uses actual narration length ({effectiveBrollDuration}s, CTA cutoff at {brollBounds.lastClipLatestEnd}s).
             </p>
           </div>
 
           {/* Read-only locked timing badge */}
-          <div className="bg-[#f2f4ec] border border-[#a8ae8a]/70 rounded-xl p-4 flex flex-wrap gap-6 text-sm">
+          <div className="bg-[#e6efef] border border-[#8eb0b0]/70 rounded-xl p-4 flex flex-wrap gap-6 text-sm">
             <div>
-              <span className="text-[#64748b]">Target duration (locked):</span>{" "}
-              <strong className="text-[#1e293b]">{targetDuration}s</strong>
+              <span className="text-[#4b6b6f]">Target duration (locked):</span>{" "}
+              <strong className="text-[#0b2e33]">{targetDuration}s</strong>
             </div>
             <div>
-              <span className="text-[#64748b]">Actual narration:</span>{" "}
-              <strong className="text-[#556b2f]">{effectiveBrollDuration}s</strong>
+              <span className="text-[#4b6b6f]">Actual narration:</span>{" "}
+              <strong className="text-[#0f4c52]">{effectiveBrollDuration}s</strong>
             </div>
             <div>
-              <span className="text-[#64748b]">B-roll active window:</span>{" "}
-              <strong className="text-[#ea580c]">0s – {brollBounds.lastClipLatestEnd}s</strong>
+              <span className="text-[#4b6b6f]">B-roll active window:</span>{" "}
+              <strong className="text-[#3f6212]">0s – {brollBounds.lastClipLatestEnd}s</strong>
             </div>
           </div>
 
           <div className="space-y-6">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                <h3 className="text-base font-bold text-[#1e293b]">Avatar Look Preset</h3>
-                <span className="text-xs font-medium text-[#556b2f]">
+                <h3 className="text-base font-bold text-[#0b2e33]">Avatar Look Preset</h3>
+                <span className="text-xs font-medium text-[#0f4c52]">
                   {activeProduct?.name} — {AVATAR_PERSONAS[selectedProduct]}
                 </span>
               </div>
@@ -1432,13 +1432,13 @@ export default function Home() {
                     onClick={() => setSelectedAvatarLook(look)}
                     className={`p-4 rounded-xl border text-center transition-all ${
                       selectedAvatarLook === look
-                        ? "bg-[#fff7ed] border-[#f97316] ring-1 ring-[#f97316]/30 shadow-sm"
-                        : "bg-[#f8fafc] border-[#e5e7eb] hover:border-[#a8ae8a] hover:bg-white"
+                        ? "bg-[#f4fce3] border-[#84cc16] ring-1 ring-[#b6f500]/60 shadow-sm"
+                        : "bg-[#f4f6f5] border-[#d8e1e0] hover:border-[#8eb0b0] hover:bg-white"
                     }`}
                   >
                     <div
                       className={`w-16 h-16 mx-auto rounded-full mb-2 overflow-hidden border-2 ${
-                        selectedAvatarLook === look ? "border-[#f97316]" : "border-[#a8ae8a]"
+                        selectedAvatarLook === look ? "border-[#84cc16]" : "border-[#8eb0b0]"
                       }`}
                     >
                       <img
@@ -1447,14 +1447,14 @@ export default function Home() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <span className="font-semibold text-[#1e293b] text-sm">{look}</span>
+                    <span className="font-semibold text-[#0b2e33] text-sm">{look}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-[#1e293b] mb-3">B-Roll Density</h3>
+              <h3 className="text-base font-bold text-[#0b2e33] mb-3">B-Roll Density</h3>
               <div className="flex gap-3">
                 {BROLL_OPTIONS.map((freq) => (
                   <button
@@ -1463,8 +1463,8 @@ export default function Home() {
                     onClick={() => setBrollFrequency(freq)}
                     className={`flex-1 py-3 rounded-lg border transition-all font-semibold text-sm ${
                       brollFrequency === freq
-                        ? "bg-[#1e293b] text-white border-[#1e293b] shadow-sm"
-                        : "bg-[#f8fafc] text-[#64748b] border-[#e5e7eb] hover:border-[#a8ae8a] hover:text-[#1e293b]"
+                        ? "bg-[#0b2e33] text-white border-[#0b2e33] shadow-sm"
+                        : "bg-[#f4f6f5] text-[#4b6b6f] border-[#d8e1e0] hover:border-[#8eb0b0] hover:text-[#0b2e33]"
                     }`}
                   >
                     {freq}
@@ -1474,12 +1474,12 @@ export default function Home() {
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-[#1e293b] mb-3">Creative Director / Editor Notes</h3>
+              <h3 className="text-base font-bold text-[#0b2e33] mb-3">Creative Director / Editor Notes</h3>
               <textarea
                 value={editorInstructions}
                 onChange={(e) => setEditorInstructions(e.target.value)}
                 placeholder="e.g., Emphasize close-ups on product actions, keep pacing snappy, hold final CTA on avatar only..."
-                className="w-full bg-white border border-[#cbd5e1] text-sm rounded-lg p-4 text-[#1e293b] placeholder-[#94a3b8] outline-none focus:border-[#f97316] focus:ring-2 focus:ring-[#f97316]/20 h-28 resize-none"
+                className="w-full bg-white border border-[#b9c9c7] text-sm rounded-lg p-4 text-[#0b2e33] placeholder-[#7c9497] outline-none focus:border-[#84cc16] focus:ring-2 focus:ring-[#b6f500]/45 h-28 resize-none"
               />
             </div>
           </div>
@@ -1488,7 +1488,7 @@ export default function Home() {
             <button
               onClick={handleGenerateBrollPlan}
               disabled={isGeneratingBrollPlan}
-              className="px-7 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm disabled:opacity-50"
+              className="px-7 py-2.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm disabled:opacity-50"
             >
               {isGeneratingBrollPlan ? (
                 <Loader2 className="animate-spin" size={16} />
@@ -1504,12 +1504,12 @@ export default function Home() {
       {/* STEP 9: B-ROLL PLAN */}
       {stage === 7 && (
         <div className="glass-card p-6 sm:p-8 max-w-5xl mx-auto space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d8e1e0] pb-4">
             <div>
-              <h2 className="text-2xl font-bold text-[#1e293b] flex items-center gap-2">
-                <Video className="text-[#556b2f]" /> 9. B-Roll Plan Ready
+              <h2 className="text-2xl font-bold text-[#0b2e33] flex items-center gap-2">
+                <Video className="text-[#0f4c52]" /> 9. B-Roll Plan Ready
               </h2>
-              <p className="text-xs text-[#64748b] mt-1">
+              <p className="text-xs text-[#4b6b6f] mt-1">
                 Mapped to actual voice duration ({effectiveBrollDuration}s) · Target: {targetDuration}s · CTA cutoff:{" "}
                 {ctaCutoffSecond ?? brollBounds.lastClipLatestEnd}s · Density: {brollFrequency}
               </p>
@@ -1517,7 +1517,7 @@ export default function Home() {
             <button
               onClick={handleGenerateBrollPlan}
               disabled={isGeneratingBrollPlan}
-              className="text-sm px-4 py-2 bg-[#f2f4ec] hover:bg-[#e7ecd9] border border-[#a8ae8a] rounded-lg text-[#556b2f] font-semibold disabled:opacity-50"
+              className="text-sm px-4 py-2 bg-[#e6efef] hover:bg-[#d6e5e5] border border-[#8eb0b0] rounded-lg text-[#0f4c52] font-semibold disabled:opacity-50"
             >
               {isGeneratingBrollPlan ? "Regenerating..." : "Regenerate Plan"}
             </button>
@@ -1525,24 +1525,24 @@ export default function Home() {
 
           <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
             {(brollPlan || []).map((clip, i) => (
-              <div key={i} className="bg-[#f8fafc] p-4 rounded-xl border border-[#e5e7eb] space-y-1.5">
+              <div key={i} className="bg-[#f4f6f5] p-4 rounded-xl border border-[#d8e1e0] space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-sm text-[#556b2f] font-bold">
+                  <span className="text-sm text-[#0f4c52] font-bold">
                     Clip {i + 1}: {clip.start_second ?? clip.start}s – {clip.end_second ?? clip.end}s (
                     {clip.duration_seconds}s)
                   </span>
-                  <span className="text-[11px] uppercase px-2 py-0.5 rounded bg-white border border-[#cbd5e1] text-[#1e293b] font-semibold">
+                  <span className="text-[11px] uppercase px-2 py-0.5 rounded bg-white border border-[#b9c9c7] text-[#0b2e33] font-semibold">
                     {clip.media_type || "video"}
                   </span>
                 </div>
-                {clip.scene && <p className="text-xs font-medium text-[#1e293b]">{clip.scene}</p>}
-                <p className="text-xs text-[#64748b] bg-white p-2.5 rounded border border-[#e5e7eb]">
+                {clip.scene && <p className="text-xs font-medium text-[#0b2e33]">{clip.scene}</p>}
+                <p className="text-xs text-[#4b6b6f] bg-white p-2.5 rounded border border-[#d8e1e0]">
                   {clip.veo_prompt || clip.prompt}
                 </p>
               </div>
             ))}
             {(!brollPlan || brollPlan.length === 0) && (
-              <div className="p-8 text-center text-[#64748b] text-sm bg-[#f8fafc] border border-dashed border-[#cbd5e1] rounded-xl">
+              <div className="p-8 text-center text-[#4b6b6f] text-sm bg-[#f4f6f5] border border-dashed border-[#b9c9c7] rounded-xl">
                 No B-roll clips returned. Try regenerating or switching B-roll density.
               </div>
             )}
@@ -1554,7 +1554,7 @@ export default function Home() {
                 goToStage(8);
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="px-7 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
+              className="px-7 py-2.5 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold text-sm flex items-center gap-2 transition-all shadow-sm"
             >
               10. Generate Final Video <ArrowRight size={17} />
             </button>
@@ -1565,38 +1565,38 @@ export default function Home() {
       {/* STEP 10: GENERATE FINAL VIDEO */}
       {stage === 8 && (
         <div className="glass-card p-6 sm:p-8 max-w-5xl mx-auto space-y-6">
-          <div className="border-b border-[#e5e7eb] pb-4">
-            <h2 className="text-2xl font-bold text-[#1e293b] flex items-center gap-2">
-              <Sparkles className="text-[#f97316]" /> 10. Generate Final Video
+          <div className="border-b border-[#d8e1e0] pb-4">
+            <h2 className="text-2xl font-bold text-[#0b2e33] flex items-center gap-2">
+              <Sparkles className="text-[#4d7c0f]" /> 10. Generate Final Video
             </h2>
-            <p className="text-xs text-[#64748b] mt-1">
-              Engine: <strong className="text-[#556b2f]">{activeAvatarEngine.label}</strong> ({activeAvatarEngine.engineType}) · Look:{" "}
-              <strong className="text-[#1e293b]">{selectedAvatarLook}</strong> · Target:{" "}
-              <strong className="text-[#1e293b]">{targetDuration}s</strong> · Narration:{" "}
-              <strong className="text-[#556b2f]">{effectiveBrollDuration}s</strong>
+            <p className="text-xs text-[#4b6b6f] mt-1">
+              Engine: <strong className="text-[#0f4c52]">{activeAvatarEngine.label}</strong> ({activeAvatarEngine.engineType}) · Look:{" "}
+              <strong className="text-[#0b2e33]">{selectedAvatarLook}</strong> · Target:{" "}
+              <strong className="text-[#0b2e33]">{targetDuration}s</strong> · Narration:{" "}
+              <strong className="text-[#0f4c52]">{effectiveBrollDuration}s</strong>
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Avatar Render */}
-            <div className="bg-[#f8fafc] border border-[#e5e7eb] rounded-xl p-5 space-y-4">
+            <div className="bg-[#f4f6f5] border border-[#d8e1e0] rounded-xl p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-[#1e293b]">Avatar Video</h3>
-                <span className="text-xs font-semibold text-[#556b2f] bg-[#f2f4ec] px-2 py-0.5 rounded border border-[#a8ae8a]/60">
+                <h3 className="text-lg font-bold text-[#0b2e33]">Avatar Video</h3>
+                <span className="text-xs font-semibold text-[#0f4c52] bg-[#e6efef] px-2 py-0.5 rounded border border-[#8eb0b0]/60">
                   {activeAvatarEngine.rateLabel}
                 </span>
               </div>
               {avatarVideoUrl ? (
-                <video src={avatarVideoUrl} controls className="w-full rounded-lg border border-[#cbd5e1]" />
+                <video src={avatarVideoUrl} controls className="w-full rounded-lg border border-[#b9c9c7]" />
               ) : (
-                <div className="p-8 bg-white rounded-lg border border-dashed border-[#cbd5e1] text-center text-xs text-[#64748b]">
+                <div className="p-8 bg-white rounded-lg border border-dashed border-[#b9c9c7] text-center text-xs text-[#4b6b6f]">
                   Render the HeyGen avatar video first, then assemble B-roll clips on top.
                 </div>
               )}
               <button
                 onClick={handleGenerateAvatarVideo}
                 disabled={isGeneratingAvatar || !audioUrl}
-                className="w-full py-3 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-lg font-bold flex justify-center items-center gap-2 disabled:opacity-50 shadow-sm"
+                className="w-full py-3 bg-[#b6f500] hover:bg-[#a2db00] text-[#0b2e33] rounded-lg font-bold flex justify-center items-center gap-2 disabled:opacity-50 shadow-sm"
               >
                 {isGeneratingAvatar ? <Loader2 className="animate-spin" size={18} /> : <Video size={18} />}
                 {isGeneratingAvatar
@@ -1608,30 +1608,30 @@ export default function Home() {
             </div>
 
             {/* Final Assembled Video */}
-            <div className="bg-[#f8fafc] border border-[#e5e7eb] rounded-xl p-5 space-y-4">
-              <h3 className="text-lg font-bold text-[#1e293b]">Final Stitched Reel</h3>
+            <div className="bg-[#f4f6f5] border border-[#d8e1e0] rounded-xl p-5 space-y-4">
+              <h3 className="text-lg font-bold text-[#0b2e33]">Final Stitched Reel</h3>
               {finalAssembledVideoUrl ? (
                 <>
                   <video
                     src={finalAssembledVideoUrl}
                     controls
-                    className="w-full rounded-lg border border-[#cbd5e1]"
+                    className="w-full rounded-lg border border-[#b9c9c7]"
                   />
                   {assemblySummary && (
-                    <p className="text-xs font-semibold text-[#556b2f]">
+                    <p className="text-xs font-semibold text-[#0f4c52]">
                       Applied {assemblySummary.usedBrollCount ?? 0} of {assemblySummary.totalBrollCount ?? 0} planned B-roll clips.
                     </p>
                   )}
                 </>
               ) : (
-                <div className="p-8 bg-white rounded-lg border border-dashed border-[#cbd5e1] text-center text-xs text-[#64748b]">
+                <div className="p-8 bg-white rounded-lg border border-dashed border-[#b9c9c7] text-center text-xs text-[#4b6b6f]">
                   Once the avatar video is ready, click assemble to generate and stitch all {brollPlan?.length || 0} B-roll clips.
                 </div>
               )}
               <button
                 onClick={handleAssembleFinalVideo}
                 disabled={isAssembling || !avatarVideoUrl}
-                className="w-full py-3 bg-[#556b2f] hover:bg-[#465a26] text-white rounded-lg font-bold flex justify-center items-center gap-2 disabled:opacity-50 shadow-sm"
+                className="w-full py-3 bg-[#0b2e33] hover:bg-[#0f4c52] text-white rounded-lg font-bold flex justify-center items-center gap-2 disabled:opacity-50 shadow-sm"
               >
                 {isAssembling ? <Loader2 className="animate-spin" size={18} /> : <Sparkles size={18} />}
                 {isAssembling ? "Generating B-Roll & Stitching..." : "Assemble Final Video"}
@@ -1642,7 +1642,7 @@ export default function Home() {
           {renderFooter(
             <button
               onClick={handleResetProject}
-              className="px-7 py-2.5 bg-[#1e293b] text-white hover:bg-[#0f172a] rounded-lg font-bold text-sm transition-colors shadow-sm"
+              className="px-7 py-2.5 bg-[#0b2e33] text-white hover:bg-[#061c20] rounded-lg font-bold text-sm transition-colors shadow-sm"
             >
               Start New Reel Project
             </button>
@@ -1653,22 +1653,22 @@ export default function Home() {
       {/* Template Preview Modal */}
       {previewTemplateModal && TEMPLATE_PREVIEWS[previewTemplateModal] && (
         <div
-          className="fixed inset-0 bg-[#0f172a]/60 backdrop-blur-xs flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-[#061c20]/60 backdrop-blur-xs flex items-center justify-center z-50 p-4"
           onClick={() => setPreviewTemplateModal(null)}
         >
           <div
-            className="bg-white border border-[#e5e7eb] rounded-2xl p-6 max-w-md w-full shadow-2xl relative"
+            className="bg-white border border-[#d8e1e0] rounded-2xl p-6 max-w-md w-full shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setPreviewTemplateModal(null)}
-              className="absolute top-4 right-4 text-[#64748b] hover:text-[#1e293b] bg-[#f1f5f9] hover:bg-[#e2e8f0] rounded-full w-8 h-8 flex items-center justify-center"
+              className="absolute top-4 right-4 text-[#4b6b6f] hover:text-[#0b2e33] bg-[#e8efee] hover:bg-[#d9e4e2] rounded-full w-8 h-8 flex items-center justify-center"
             >
               ✕
             </button>
-            <h3 className="text-xl font-bold text-[#1e293b] mb-2">{previewTemplateModal} Example</h3>
-            <p className="text-sm text-[#64748b] mb-4">{TEMPLATE_PREVIEWS[previewTemplateModal].desc}</p>
-            <div className="aspect-[9/16] bg-[#0f172a] rounded-lg overflow-hidden border border-[#e5e7eb]">
+            <h3 className="text-xl font-bold text-[#0b2e33] mb-2">{previewTemplateModal} Example</h3>
+            <p className="text-sm text-[#4b6b6f] mb-4">{TEMPLATE_PREVIEWS[previewTemplateModal].desc}</p>
+            <div className="aspect-[9/16] bg-[#061c20] rounded-lg overflow-hidden border border-[#d8e1e0]">
               <video
                 src={TEMPLATE_PREVIEWS[previewTemplateModal].videoUrl}
                 controls
